@@ -225,7 +225,7 @@ const Skills = () => {
                                         key={item.name}
                                     >
                                         {/* Only render image if icon exists */}
-                                        {item.icon && (
+                                        {"icon" in item && item.icon && (
                                             <Image
                                                 src={item.icon}
                                                 alt={item.name}
