@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Anton, Roboto_Flex } from 'next/font/google';
-import { ReactLenis } from 'lenis/react';
+//import { ReactLenis } from 'lenis/react';
+import SmoothScrollProvider from '@/app/_components/SmoothScrollProvider';
 
 import 'lenis/dist/lenis.css';
 import './globals.css';
@@ -29,8 +30,8 @@ const robotoFlex = Roboto_Flex({
 });
 
 export const metadata: Metadata = {
-    title: 'Portfolio - Tajmirul Islam',
-    description: 'Personal portfolio of Tajmirul Islam',
+    title: 'Portfolio - Sakshi Chopra',
+    description: 'Personal portfolio of Sakshi Chopra',
 };
 
 export default function RootLayout({
@@ -54,32 +55,17 @@ export default function RootLayout({
             <body
                 className={`${antonFont.variable} ${robotoFlex.variable} antialiased`}
             >
-                <ReactLenis
-                    root
-                    options={{
-                        lerp: 0.1,
-                        duration: 1.4,
-                    }}
-                >
-                    {/* <a
-                        href="https://forms.gle/t73XYJgWD5cJNr6e8"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-4 block bg-black text-center z-[1] text-sm py-2 hover:text-primary transition-all"
-                    >
-                        Frontend dev? I&apos;ll help you polish your resume —
-                        completely free.
-                    </a> */}
-                    <Navbar />
-                    <main>{children}</main>
-                    <Footer />
+                <SmoothScrollProvider>
+   <Navbar />
+   <main>{children}</main>
+   <Footer />
+   <CustomCursor />
+   <Preloader />
+   <ScrollProgressIndicator />
+   <ParticleBackground />
+   <StickyEmail />
+</SmoothScrollProvider>
 
-                    <CustomCursor />
-                    <Preloader />
-                    <ScrollProgressIndicator />
-                    <ParticleBackground />
-                    <StickyEmail />
-                </ReactLenis>
             </body>
         </html>
     );
