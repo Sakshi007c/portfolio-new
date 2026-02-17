@@ -1,4 +1,5 @@
 'use client';
+
 import ArrowAnimation from '@/components/ArrowAnimation';
 import Button from '@/components/Button';
 import { useGSAP } from '@gsap/react';
